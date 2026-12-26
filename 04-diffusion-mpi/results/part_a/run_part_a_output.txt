@@ -1,0 +1,431 @@
+Date: 2026-10-24T18:30:12+05:00
+Host: device
+Linux 7.0.0-38-generic x86_64
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 4800H with Radeon Graphics
+Thread(s) per core:                      2
+CPU(s) scaling MHz:                      51%
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                8 MiB (2 instances)
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+MPI: mpirun (Open MPI) 4.1.6
+Build (optimized):   mpicxx -O3 -march=native -std=c++17 -Wall -Wextra diffusion.cpp -o bin/diffusion
+Build (unoptimized): mpicxx -O0 -std=c++17 -Wall -Wextra diffusion.cpp -o bin/diffusion_O0
+Instruction sets enabled by -march=native on this machine:
+  -march=                     		znver2
+  -mavx2                      		[enabled]
+  -mavx512f                   		[disabled]
+  -mfma                       		[enabled]
+e0724eee7d7d4201a9ee7a6da979b4e54af50af91c6dc09033bf80848bc86358  diffusion.cpp
+== Q1: command-line validation (every case must be rejected with MPI_Abort) ==
+## N below 8
+$ mpirun --oversubscribe -np 2 bin/diffusion N=7 steps=10 D=0.1 init=mode
+exit code: 1
+Error: N must be >= 8, got N=7
+
+## P greater than N
+$ mpirun --oversubscribe -np 9 bin/diffusion N=8 steps=10 D=0.1 init=mode
+exit code: 1
+Error: the number of processes must not exceed N (each rank needs at least one line), got P=9 and N=8
+
+## D above 1/4
+$ mpirun --oversubscribe -np 2 bin/diffusion N=16 steps=10 D=0.3 init=mode
+exit code: 1
+Error: D must satisfy 0 < D <= 1/4 (the explicit scheme is unstable otherwise), got D=0.300000
+
+## D equal to zero
+$ mpirun --oversubscribe -np 2 bin/diffusion N=16 steps=10 D=0 init=mode
+exit code: 1
+Error: D must satisfy 0 < D <= 1/4 (the explicit scheme is unstable otherwise), got D=0.000000
+
+## negative steps
+$ mpirun --oversubscribe -np 2 bin/diffusion N=16 steps=-5 D=0.1 init=mode
+exit code: 1
+Error: steps must be >= 0, got steps=-5
+
+## unknown init
+$ mpirun --oversubscribe -np 2 bin/diffusion N=16 steps=10 D=0.1 init=blob
+exit code: 1
+Error: init must be 'mode' or 'squares', got: blob
+
+## non-integer N
+$ mpirun --oversubscribe -np 2 bin/diffusion N=1e2 steps=10 D=0.1 init=mode
+exit code: 1
+Error: 'N' must be an integer, got: '1e2'
+
+## malformed argument
+$ mpirun --oversubscribe -np 2 bin/diffusion N100 steps=10 D=0.1 init=mode
+exit code: 1
+Error: malformed argument (expected key=value): N100
+
+## missing D
+$ mpirun --oversubscribe -np 1 bin/diffusion N=100 steps=10 init=mode
+exit code: 1
+Error: missing required argument(s): need N, steps, D and init
+
+== Q2: exact test (mode, N=100, D=0.1, 5000 steps, P=1..4) ==
+Host (rank 0):     device
+Processes P:       1
+Grid N:            100
+Steps (timed):     5000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              mode
+Check interval:    0
+Lines per rank:    100
+Initial sum M(0):  5000.0000000000236
+Mean ubar:         0.50000000000000233
+Steps executed:    5000 timed + 0 warm-up
+Final sum M:       5000.00000000001
+Rel. drift of M:   2.728484e-15
+Max |u - exact|:   7.938095e-15
+Time of loop:      0.020005010 s (max over ranks)
+t_comm max:        0.001782492 s
+t_comm avg:        0.001782492 s
+RESULT host=device P=1 N=100 steps=5000 warmup=0 D=0.10000000000000001 init=mode time=0.02000501 tcomm_max=0.001782492 tcomm_avg=0.001782492 M0=5000.0000000000236 M=5000.00000000001 maxerr=7.938095e-15 converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       2
+Grid N:            100
+Steps (timed):     5000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              mode
+Check interval:    0
+Lines per rank:    50 50
+Initial sum M(0):  4999.9999999999964
+Mean ubar:         0.49999999999999961
+Steps executed:    5000 timed + 0 warm-up
+Final sum M:       5000.0000000000009
+Rel. drift of M:   9.094947e-16
+Max |u - exact|:   7.938095e-15
+Time of loop:      0.016832229 s (max over ranks)
+t_comm max:        0.007735490 s
+t_comm avg:        0.006435573 s
+RESULT host=device P=2 N=100 steps=5000 warmup=0 D=0.10000000000000001 init=mode time=0.016832229 tcomm_max=0.00773549 tcomm_avg=0.0064355735 M0=4999.9999999999964 M=5000.0000000000009 maxerr=7.938095e-15 converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       3
+Grid N:            100
+Steps (timed):     5000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              mode
+Check interval:    0
+Lines per rank:    34 33 33
+Initial sum M(0):  4999.9999999999927
+Mean ubar:         0.49999999999999928
+Steps executed:    5000 timed + 0 warm-up
+Final sum M:       4999.9999999999973
+Rel. drift of M:   9.094947e-16
+Max |u - exact|:   7.938095e-15
+Time of loop:      0.011555061 s (max over ranks)
+t_comm max:        0.005369484 s
+t_comm avg:        0.005024600 s
+RESULT host=device P=3 N=100 steps=5000 warmup=0 D=0.10000000000000001 init=mode time=0.011555061 tcomm_max=0.005369484 tcomm_avg=0.00502459967 M0=4999.9999999999927 M=4999.9999999999973 maxerr=7.938095e-15 converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       4
+Grid N:            100
+Steps (timed):     5000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              mode
+Check interval:    0
+Lines per rank:    25 25 25 25
+Initial sum M(0):  4999.9999999999982
+Mean ubar:         0.49999999999999983
+Steps executed:    5000 timed + 0 warm-up
+Final sum M:       5000
+Rel. drift of M:   3.637979e-16
+Max |u - exact|:   7.938095e-15
+Time of loop:      0.014266507 s (max over ranks)
+t_comm max:        0.009722679 s
+t_comm avg:        0.007488661 s
+RESULT host=device P=4 N=100 steps=5000 warmup=0 D=0.10000000000000001 init=mode time=0.014266507 tcomm_max=0.009722679 tcomm_avg=0.00748866075 M0=4999.9999999999982 M=5000 maxerr=7.938095e-15 converged=na teq=-1 eps=nan drift=0.000000e+00
+== Q3: bitwise reproducibility (squares, N=250, D=0.1, 10000 steps, P=1,2,3,4,7) ==
+Host (rank 0):     device
+Processes P:       1
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    250
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5766.0000000000637
+Rel. drift of M:   1.104139e-14
+Time of loop:      0.260375086 s (max over ranks)
+t_comm max:        0.008327330 s
+t_comm avg:        0.008327330 s
+Field written:     fields/squares_N250_P1.bin (62500 doubles)
+RESULT host=device P=1 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=0.260375086 tcomm_max=0.00832733 tcomm_avg=0.00832733 M0=5766 M=5766.0000000000637 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       2
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    125 125
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5766.0000000000155
+Rel. drift of M:   2.681479e-15
+Time of loop:      0.132246078 s (max over ranks)
+t_comm max:        0.016544526 s
+t_comm avg:        0.015424411 s
+Field written:     fields/squares_N250_P2.bin (62500 doubles)
+RESULT host=device P=2 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=0.132246078 tcomm_max=0.016544526 tcomm_avg=0.0154244115 M0=5766 M=5766.0000000000155 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       3
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    84 83 83
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5766.0000000000073
+Rel. drift of M:   1.261873e-15
+Time of loop:      0.108043695 s (max over ranks)
+t_comm max:        0.029099195 s
+t_comm avg:        0.027362195 s
+Field written:     fields/squares_N250_P3.bin (62500 doubles)
+RESULT host=device P=3 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=0.108043695 tcomm_max=0.029099195 tcomm_avg=0.027362195 M0=5766 M=5766.0000000000073 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       4
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    63 63 62 62
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5765.9999999999754
+Rel. drift of M:   4.258820e-15
+Time of loop:      0.145979698 s (max over ranks)
+t_comm max:        0.082503099 s
+t_comm avg:        0.055606376 s
+Field written:     fields/squares_N250_P4.bin (62500 doubles)
+RESULT host=device P=4 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=0.145979698 tcomm_max=0.082503099 tcomm_avg=0.0556063755 M0=5766 M=5765.9999999999754 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
+Host (rank 0):     device
+Processes P:       7
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    36 36 36 36 36 35 35
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5765.9999999999845
+Rel. drift of M:   2.681479e-15
+Time of loop:      0.087688692 s (max over ranks)
+t_comm max:        0.045534370 s
+t_comm avg:        0.024608323 s
+Field written:     fields/squares_N250_P7.bin (62500 doubles)
+RESULT host=device P=7 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=0.087688692 tcomm_max=0.04553437 tcomm_avg=0.0246083233 M0=5766 M=5765.9999999999845 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
+Pairwise comparison of the gathered final fields (N^2 = 62500 doubles each) with cmp:
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P2.bin
+  -> no output, exit code 0: identical
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P3.bin
+  -> no output, exit code 0: identical
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P4.bin
+  -> no output, exit code 0: identical
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P7.bin
+  -> no output, exit code 0: identical
+
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P1.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P2.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P3.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P4.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P7.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P1.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P2.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P3.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P4.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P7.bin
+== Q3 (continued): -O0 build versus -O3 -march=native build, P=1 ==
+Host (rank 0):     device
+Processes P:       1
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    250
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5766.0000000000637
+Rel. drift of M:   1.104139e-14
+Time of loop:      3.450650254 s (max over ranks)
+t_comm max:        0.009971586 s
+t_comm avg:        0.009971586 s
+Field written:     fields/squares_N250_P1_O0.bin (62500 doubles)
+RESULT host=device P=1 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=3.45065025 tcomm_max=0.009971586 tcomm_avg=0.009971586 M0=5766 M=5766.0000000000637 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
+Build A: -O3 -march=native; build B: -O0. Same source, P=1, squares, N=250, D=0.1, 10000 steps.
+files:           fields/squares_N250_P1.bin vs fields/squares_N250_P1_O0.bin
+cells:           62500 (N = 250)
+identical:       no
+differing cells: 5234
+max |a - b|:     8.326673e-17 at (i, j) = (38, 111)
+max |a|:         0.26254555165985632
+max rel. diff:   3.171515e-16
+
+M (-O3 -march=native) = 5766.0000000000637
+M (-O0)               = 5766.0000000000637
+== Q3 (continued): which optimization flag causes the difference? ==
+build            flags                                cmp_with_O3_native  cmp_with_O0  max_abs_diff_vs_O0  M_final
+O3_native        -O3 -march=native                    identical           different    8.326673e-17        5766.0000000000637
+O0               -O0                                  different           identical    0.000000e+00        5766.0000000000637
+O3_native_nofma  -O3 -march=native -ffp-contract=off  different           identical    0.000000e+00        5766.0000000000637
+O3_generic       -O3 without -march=native            different           identical    0.000000e+00        5766.0000000000637
+== Q4: conservation and equilibration (squares, D=0.1, check every 20 steps, tol 1e-4) ==
+Host (rank 0):     device
+Processes P:       4
+Grid N:            32
+Steps (timed):     10240 (safety limit)
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    20
+Tolerance:         1.000e-04
+Lines per rank:    8 8 8 8
+Initial sum M(0):  96
+Mean ubar:         0.09375
+Steps executed:    1840 timed + 0 warm-up
+Final sum M:       95.999999999999972
+Rel. drift of M:   2.960595e-16
+Equilibrium:       reached at step 1840 (eps = 9.419752e-05 < 1.000e-04)
+t_eq / N^2:        1.796875
+Max rel. drift:    1.184238e-15
+Time of loop:      0.002312096 s (max over ranks)
+t_comm max:        0.001847188 s
+t_comm avg:        0.001789117 s
+RESULT host=device P=4 N=32 steps=1840 warmup=0 D=0.10000000000000001 init=squares time=0.002312096 tcomm_max=0.001847188 tcomm_avg=0.0017891175 M0=96 M=95.999999999999972 maxerr=nan converged=yes teq=1840 eps=9.419752e-05 drift=1.184238e-15
+Host (rank 0):     device
+Processes P:       4
+Grid N:            64
+Steps (timed):     40960 (safety limit)
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    20
+Tolerance:         1.000e-04
+Lines per rank:    16 16 16 16
+Initial sum M(0):  384
+Mean ubar:         0.09375
+Steps executed:    7300 timed + 0 warm-up
+Final sum M:       384.00000000000011
+Rel. drift of M:   2.960595e-16
+Equilibrium:       reached at step 7300 (eps = 9.937796e-05 < 1.000e-04)
+t_eq / N^2:        1.782227
+Max rel. drift:    2.960595e-15
+Time of loop:      0.014662002 s (max over ranks)
+t_comm max:        0.010713295 s
+t_comm avg:        0.009019218 s
+RESULT host=device P=4 N=64 steps=7300 warmup=0 D=0.10000000000000001 init=squares time=0.014662002 tcomm_max=0.010713295 tcomm_avg=0.0090192185 M0=384 M=384.00000000000011 maxerr=nan converged=yes teq=7300 eps=9.937796e-05 drift=2.960595e-15
+Host (rank 0):     device
+Processes P:       4
+Grid N:            128
+Steps (timed):     163840 (safety limit)
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    20
+Tolerance:         1.000e-04
+Lines per rank:    32 32 32 32
+Initial sum M(0):  1536
+Mean ubar:         0.09375
+Steps executed:    29180 timed + 0 warm-up
+Final sum M:       1536.0000000000014
+Rel. drift of M:   8.881784e-16
+Equilibrium:       reached at step 29180 (eps = 9.975090e-05 < 1.000e-04)
+t_eq / N^2:        1.781006
+Max rel. drift:    5.477100e-15
+Time of loop:      0.096036205 s (max over ranks)
+t_comm max:        0.046616693 s
+t_comm avg:        0.045775301 s
+RESULT host=device P=4 N=128 steps=29180 warmup=0 D=0.10000000000000001 init=squares time=0.096036205 tcomm_max=0.046616693 tcomm_avg=0.045775301 M0=1536 M=1536.0000000000014 maxerr=nan converged=yes teq=29180 eps=9.975090e-05 drift=5.477100e-15
+Host (rank 0):     device
+Processes P:       4
+Grid N:            256
+Steps (timed):     655360 (safety limit)
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    20
+Tolerance:         1.000e-04
+Lines per rank:    64 64 64 64
+Initial sum M(0):  6144
+Mean ubar:         0.09375
+Steps executed:    116680 timed + 0 warm-up
+Final sum M:       6144.0000000000036
+Rel. drift of M:   5.921189e-16
+Equilibrium:       reached at step 116680 (eps = 9.996505e-05 < 1.000e-04)
+t_eq / N^2:        1.780396
+Max rel. drift:    1.213844e-14
+Time of loop:      1.121473433 s (max over ranks)
+t_comm max:        0.283941860 s
+t_comm avg:        0.264502726 s
+RESULT host=device P=4 N=256 steps=116680 warmup=0 D=0.10000000000000001 init=squares time=1.12147343 tcomm_max=0.28394186 tcomm_avg=0.264502726 M0=6144 M=6144.0000000000036 maxerr=nan converged=yes teq=116680 eps=9.996505e-05 drift=1.213844e-14
+Host (rank 0):     device
+Processes P:       1
+Grid N:            128
+Steps (timed):     163840 (safety limit)
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    20
+Tolerance:         1.000e-04
+Lines per rank:    128
+Initial sum M(0):  1536
+Mean ubar:         0.09375
+Steps executed:    29180 timed + 0 warm-up
+Final sum M:       1536.0000000000091
+Rel. drift of M:   5.921189e-15
+Equilibrium:       reached at step 29180 (eps = 9.975090e-05 < 1.000e-04)
+t_eq / N^2:        1.781006
+Max rel. drift:    2.309264e-14
+Time of loop:      0.211381089 s (max over ranks)
+t_comm max:        0.014574328 s
+t_comm avg:        0.014574328 s
+RESULT host=device P=1 N=128 steps=29180 warmup=0 D=0.10000000000000001 init=squares time=0.211381089 tcomm_max=0.014574328 tcomm_avg=0.014574328 M0=1536 M=1536.0000000000091 maxerr=nan converged=yes teq=29180 eps=9.975090e-05 drift=2.309264e-14
+t_eq with P=4: 29180; t_eq with P=1: 29180
+eps(t) columns for N=128 are identical for P=1 and P=4
+(the M column may differ in the last digits: MPI_Allreduce sums in a different order)
+
+== Summary tables ==
+--- results/part_a/exact_test.csv
+P  lines_per_rank  max_abs_error  M0                  M_final
+1  100             7.938095e-15   5000.0000000000236  5000.00000000001
+2  50+50           7.938095e-15   4999.9999999999964  5000.0000000000009
+3  34+33+33        7.938095e-15   4999.9999999999927  4999.9999999999973
+4  25+25+25+25     7.938095e-15   4999.9999999999982  5000
+--- results/part_a/reproducibility.csv
+P  lines_per_rank        M_final_17_digits   cmp_with_P1  sha256_prefix
+1  250                   5766.0000000000637  identical    9a44c002254dcd6a
+2  125+125               5766.0000000000155  identical    9a44c002254dcd6a
+3  84+83+83              5766.0000000000073  identical    9a44c002254dcd6a
+4  63+63+62+62           5765.9999999999754  identical    9a44c002254dcd6a
+7  36+36+36+36+36+35+35  5765.9999999999845  identical    9a44c002254dcd6a
+--- results/part_a/equilibration.csv
+N    P  t_eq    t_eq_over_N2  max_rel_drift  eps_final     converged  safety_limit
+32   4  1840    1.796875      1.184238e-15   9.419752e-05  yes        10240
+64   4  7300    1.782227      2.960595e-15   9.937796e-05  yes        40960
+128  4  29180   1.781006      5.477100e-15   9.975090e-05  yes        163840
+256  4  116680  1.780396      1.213844e-14   9.996505e-05  yes        655360
+PART_A_COMPLETE

@@ -1,0 +1,5 @@
+build,flags,cmp_with_O3_native,cmp_with_O0,max_abs_diff_vs_O0,M_final
+O3_native,-O3 -march=native,identical,different,8.326673e-17,5766.0000000000637
+O0,-O0,different,identical,0.000000e+00,5766.0000000000637
+O3_native_nofma,-O3 -march=native -ffp-contract=off,different,identical,0.000000e+00,5766.0000000000637
+O3_generic,-O3 without -march=native,different,identical,0.000000e+00,5766.0000000000637

@@ -1,0 +1,5 @@
+GPU: Tesla T4; change 20260603 -> 20260713
+delta kernel 5.877 +- 0.002 ms; map differs from the CPU in 0 pixels; counts agree with the CPU (OK)
+valid on both dates: 120559618 of 120560400 (1.0000)
+mean dNDVI -0.08772 (CPU double -0.08772)
+greening dNDVI > 0.2: 0.0017; drying dNDVI < -0.2: 0.0378 (fractions of pixels valid on both dates)

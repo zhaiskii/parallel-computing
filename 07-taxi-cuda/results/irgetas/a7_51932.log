@@ -1,0 +1,167 @@
+job 51932, part B, on g005.irgetas.nu.edu.kz, Sat Nov 21 05:25:20 PM +05 2026
+name, driver_version, memory.total [MiB], pcie.link.gen.max, pcie.link.width.max
+NVIDIA H100 80GB HBM3, 610.43.02, 81559 MiB, 5, 16
+Cuda compilation tools, release 13.0, V13.0.48
+Build cuda_13.0.r13.0/compiler.36260728_0
+=== hardware (question 1)
+    PCI
+        Bus                                            : 0x04
+        Device                                         : 0x00
+        Domain                                         : 0x0000
+--
+            PCIe Generation
+                Max                                    : 5
+                Current                                : 5
+                Device Current                         : 5
+--
+            SRAM PCIE                                  : 0
+            SRAM Other                                 : 0
+        Channel Repair Pending                         : No
+        TPC Repair Pending                             : No
+CPU(s):                                  192
+Model name:                              AMD EPYC 9654 96-Core Processor
+CPU(s) scaling MHz:                      67%
+=== the starter, unchanged (question 3)
+taxi_2024-01.bin: 2964624 records, 59 MB
+CPU (1 core): 15.0 ms for everything; 2829629 valid trips (95.4% of the records)
+copy to the GPU: 3.0 ms (19.9 GB/s, pageable memory)
+
+kernel                                    ms      GB/s
+k_sum<float>                           0.005   11508.6
+k_sum<double>                          0.005   11229.6
+k_hist_global                          0.005   11653.4
+k_hist_shared                          0.005   11298.1
+k_od                                   0.005   11229.6
+
+shared histogram + OD + double sum against the CPU:
+  check: count DIFFERENT, hour bins wrong 168, OD cells wrong 24824, mean speed rel. diff 0.0e+00  -> FAILED
+global histogram + OD + float sum against the CPU:
+  check: count DIFFERENT, hour bins wrong 168, OD cells wrong 24824, mean speed rel. diff 0.0e+00  -> FAILED
+
+total fare [USD]:
+  CPU double  51352627.81
+  CPU float   51359332.00   rel. error 1.3e-04
+  GPU double  0.00   rel. error -1.0e+00
+  GPU float   0.00   rel. error -1.0e+00
+  wrote how_taxi_2024-01.txt and od_taxi_2024-01.bin
+=== Part B, run 1
+taxi_2024-01.bin: 2964624 records, 59 MB
+CPU (1 core): 15.0 ms for everything; 2829629 valid trips (95.4% of the records)
+copy to the GPU: 3.1 ms (19.0 GB/s, pageable memory)
+
+kernel                                    ms      GB/s
+k_sum<float>                           0.028    2127.3
+k_sum<double>                          0.028    2144.5
+k_hist_global                          1.723      34.4
+k_hist_shared                          0.135     439.9
+k_od                                   0.144     411.3
+
+shared histogram + OD + double sum against the CPU:
+  check: count same, hour bins wrong 0, OD cells wrong 0, mean speed rel. diff 7.0e-07  -> OK
+global histogram + OD + float sum against the CPU:
+  check: count same, hour bins wrong 0, OD cells wrong 0, mean speed rel. diff 1.1e-05  -> OK
+
+total fare [USD]:
+  CPU double  51352627.81
+  CPU float   51359332.00   rel. error 1.3e-04
+  GPU double  51352627.81   rel. error 2.2e-16
+  GPU float   51352616.00   rel. error -2.3e-07
+  wrote how_taxi_2024-01.txt and od_taxi_2024-01.bin
+=== Part B, run 2
+taxi_2024-01.bin: 2964624 records, 59 MB
+CPU (1 core): 15.1 ms for everything; 2829629 valid trips (95.4% of the records)
+copy to the GPU: 3.0 ms (20.0 GB/s, pageable memory)
+
+kernel                                    ms      GB/s
+k_sum<float>                           0.028    2134.7
+k_sum<double>                          0.028    2134.7
+k_hist_global                          1.726      34.4
+k_hist_shared                          0.134     441.9
+k_od                                   0.145     409.1
+
+shared histogram + OD + double sum against the CPU:
+  check: count same, hour bins wrong 0, OD cells wrong 0, mean speed rel. diff 7.8e-07  -> OK
+global histogram + OD + float sum against the CPU:
+  check: count same, hour bins wrong 0, OD cells wrong 0, mean speed rel. diff 8.7e-06  -> OK
+
+total fare [USD]:
+  CPU double  51352627.81
+  CPU float   51359332.00   rel. error 1.3e-04
+  GPU double  51352627.81   rel. error 0.0e+00
+  GPU float   51352604.00   rel. error -4.6e-07
+  wrote how_taxi_2024-01.txt and od_taxi_2024-01.bin
+=== Part B, run 3
+taxi_2024-01.bin: 2964624 records, 59 MB
+CPU (1 core): 15.1 ms for everything; 2829629 valid trips (95.4% of the records)
+copy to the GPU: 3.1 ms (19.2 GB/s, pageable memory)
+
+kernel                                    ms      GB/s
+k_sum<float>                           0.028    2142.1
+k_sum<double>                          0.028    2144.5
+k_hist_global                          1.722      34.4
+k_hist_shared                          0.133     446.2
+k_od                                   0.145     409.0
+
+shared histogram + OD + double sum against the CPU:
+  check: count same, hour bins wrong 0, OD cells wrong 0, mean speed rel. diff 9.0e-07  -> OK
+global histogram + OD + float sum against the CPU:
+  check: count same, hour bins wrong 0, OD cells wrong 0, mean speed rel. diff 8.2e-06  -> OK
+
+total fare [USD]:
+  CPU double  51352627.81
+  CPU float   51359332.00   rel. error 1.3e-04
+  GPU double  51352627.81   rel. error 0.0e+00
+  GPU float   51352612.00   rel. error -3.1e-07
+  wrote how_taxi_2024-01.txt and od_taxi_2024-01.bin
+=== data facts (questions 3 and 7)
+2964624 records, 2829629 valid (95.45 %), 134995 rejected
+rejected by each rule (a record can fail several):
+  pickup time not in 2024                                 15    0.00 %
+  duration < 1 min                                     35121    1.18 %
+    of which ends before it starts (duration < 0)         56    0.00 %
+  duration > 4 h                                        1878    0.06 %
+  distance < 0.1 mile                                  69739    2.35 %
+  distance > 100 miles                                    59    0.00 %
+  faster than 80 mph                                    1219    0.04 %
+  fare <= 0                                            38341    1.29 %
+  fare > 1000 USD                                          7    0.00 %
+  zone unknown (264, 265) or out of range              31527    1.06 %
+worst examples: earliest pickup 2002-12-31T22:59:39 | longest distance 312722 miles | lowest fare -899.00 USD | shortest duration -814 s | longest duration 6.6 days
+
+valid trips per hour-of-week bin: mean 16843, min 854, max 36353
+consecutive valid trips in the same bin: 98.5 %; pickup times non-decreasing: 55.8 %
+distinct bins per warp of 32 records: mean 1.22, median 1, only one bin in 79.2 % of them
+distinct bins per block of 256 records: mean 2.08, median 2, only one bin in 15.7 % of them
+distinct bins per 270336 records (one grid-stride step): mean 74.90, median 74
+=== week and routes, January (question 9)
+taxi_2024-01: 2829629 trips; mean 16843 per bin
+  most trips    Wed 18-19 h: 36353 trips, 11.2 mph = 18.1 km/h; Wed 17-18 h: 34248 trips, 10.5 mph = 16.9 km/h; Tue 18-19 h: 33710 trips, 11.8 mph = 18.9 km/h; Tue 17-18 h: 32738 trips, 11.2 mph = 18.0 km/h; Thu 18-19 h: 32630 trips, 10.8 mph = 17.4 km/h
+  fewest trips  Tue 03-04 h: 854 trips, 24.6 mph = 39.5 km/h; Thu 03-04 h: 966 trips, 22.3 mph = 35.8 km/h; Thu 04-05 h: 993 trips, 23.8 mph = 38.3 km/h; Wed 03-04 h: 1019 trips, 25.1 mph = 40.4 km/h; Tue 04-05 h: 1080 trips, 25.0 mph = 40.2 km/h
+  slowest       Tue 11-12 h: 24525 trips, 9.8 mph = 15.7 km/h; Thu 11-12 h: 19891 trips, 10.2 mph = 16.4 km/h; Tue 10-11 h: 23098 trips, 10.2 mph = 16.4 km/h; Tue 09-10 h: 22738 trips, 10.2 mph = 16.5 km/h; Wed 11-12 h: 24653 trips, 10.3 mph = 16.5 km/h
+  fastest       Sun 05-06 h: 1494 trips, 26.3 mph = 42.4 km/h; Sat 05-06 h: 1478 trips, 26.1 mph = 42.1 km/h; Sun 06-07 h: 2409 trips, 25.6 mph = 41.1 km/h; Wed 03-04 h: 1019 trips, 25.1 mph = 40.4 km/h; Tue 04-05 h: 1080 trips, 25.0 mph = 40.2 km/h
+  trips per day of the week: Mon 386852, Tue 442945, Wed 474586, Thu 410642, Fri 391109, Sat 401782, Sun 321713
+  weekdays 08-18 h mean speed 11.4 mph = 18.4 km/h; 02-05 h 21.0 mph = 33.7 km/h
+  all valid trips: mean 3.24 mi = 5.2 km, 14.9 min, 18.15 USD; median 1.70 mi
+10 most frequent routes:
+   21614             Upper East Side South (Manhattan) -> Upper East Side North (Manhattan)   1.06 mi =  1.7 km,  7.4 min,  8.90 USD
+   19173             Upper East Side North (Manhattan) -> Upper East Side South (Manhattan)   1.05 mi =  1.7 km,  8.0 min,  9.30 USD
+   14907             Upper East Side North (Manhattan) -> Upper East Side North (Manhattan)   0.66 mi =  1.1 km,  4.9 min,  6.67 USD
+   13884             Upper East Side South (Manhattan) -> Upper East Side South (Manhattan)   0.66 mi =  1.1 km,  5.8 min,  7.25 USD
+   10134                    Midtown Center (Manhattan) -> Upper East Side South (Manhattan)   1.08 mi =  1.7 km,  9.2 min,  9.89 USD
+    8812               Lincoln Square East (Manhattan) -> Upper West Side South (Manhattan)   0.99 mi =  1.6 km,  6.2 min,  8.06 USD
+    8712             Upper East Side South (Manhattan) -> Midtown Center (Manhattan)   1.06 mi =  1.7 km,  9.0 min,  9.80 USD
+    8660                    Midtown Center (Manhattan) -> Upper East Side North (Manhattan)   1.95 mi =  3.1 km, 13.2 min, 13.92 USD
+    8525             Upper West Side South (Manhattan) -> Lincoln Square East (Manhattan)   0.89 mi =  1.4 km,  6.1 min,  7.90 USD
+    8286             Upper West Side South (Manhattan) -> Upper West Side North (Manhattan)   0.84 mi =  1.4 km,  5.1 min,  7.19 USD
+=== Part D: CuPy (question 14)
+
+The following have been reloaded with a version change:
+  1) CUDA/13.0.0 => CUDA/12.9.1
+
+cupy 14.2.0 on NVIDIA H100 80GB HBM3
+load (read the file + copy to the GPU): 246.9 ms
+2829629 51352627.81
+histogram same as taxi.cu: True
+OD same as taxi.cu: True
+analyse             :    CPU:  1193.908 us   +/-  7.710 (min:  1179.641 / max:  1210.107) us     GPU-0:  1453.022 us   +/-  9.023 (min:  1434.144 / max:  1468.992) us
+done Sat Nov 21 05:26:04 PM +05 2026

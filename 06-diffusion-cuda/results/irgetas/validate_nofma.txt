@@ -1,0 +1,10 @@
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+mode N=100, 5000 steps, naive: max |u - exact| = 7.938e-15
+mode N=100, 5000 steps, tiled: max |u - exact| = 7.938e-15
+squares N=250, 10^4 steps: CPU sum = 5766.0000000000637
+  GPU naive: cells different from the CPU = 0 of 62500, max difference = 0.000e+00, GPU sum = 5766.0000000000637
+  GPU tiled: cells different from the CPU = 0 of 62500, max difference = 0.000e+00, GPU sum = 5766.0000000000637
+equilibration N= 32: t_eq =   1840, t_eq/N^2 = 1.7969, max |M(t)-M(0)|/M(0) = 2.96e-16
+equilibration N= 64: t_eq =   7300, t_eq/N^2 = 1.7822, max |M(t)-M(0)|/M(0) = 4.44e-16
+equilibration N=128: t_eq =  29180, t_eq/N^2 = 1.7810, max |M(t)-M(0)|/M(0) = 1.04e-15
+equilibration N=256: t_eq = 116680, t_eq/N^2 = 1.7804, max |M(t)-M(0)|/M(0) = 2.66e-15

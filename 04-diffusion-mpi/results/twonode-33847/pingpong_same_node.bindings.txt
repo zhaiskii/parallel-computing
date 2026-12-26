@@ -1,0 +1,2 @@
+[n001.irgetas.nu.edu.kz:96259] Rank 0 bound to package[0][core:16]
+[n001.irgetas.nu.edu.kz:96259] Rank 1 bound to package[0][core:17]

@@ -1,0 +1,100 @@
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 32x8: 0.101400 +- 0.000052 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2647.3 GB/s, 165.456 Gcell updates/s
+N=4096 float naive 32x8: 0.068189 +- 0.000057 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1968.3 GB/s, 246.039 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 32x8: 0.133589 +- 0.000099 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2009.4 GB/s, 125.588 Gcell updates/s
+N=4096 float tiled 32x8: 0.117713 +- 0.000032 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1140.2 GB/s, 142.527 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 32x4: 0.099058 +- 0.000046 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2709.9 GB/s, 169.368 Gcell updates/s
+N=4096 float naive 32x4: 0.082606 +- 0.000040 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1624.8 GB/s, 203.099 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 32x4: 0.130184 +- 0.000030 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2062.0 GB/s, 128.873 Gcell updates/s
+N=4096 float tiled 32x4: 0.117546 +- 0.000036 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1141.8 GB/s, 142.729 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 32x16: 0.105703 +- 0.000071 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2539.5 GB/s, 158.720 Gcell updates/s
+N=4096 float naive 32x16: 0.074700 +- 0.000107 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1796.8 GB/s, 224.595 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 32x16: 0.138691 +- 0.000027 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1935.5 GB/s, 120.969 Gcell updates/s
+N=4096 float tiled 32x16: 0.121870 +- 0.000059 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1101.3 GB/s, 137.665 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 32x32: 0.110867 +- 0.000069 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2421.2 GB/s, 151.328 Gcell updates/s
+N=4096 float naive 32x32: 0.084421 +- 0.000074 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1589.9 GB/s, 198.733 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 32x32: 0.151977 +- 0.000064 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1766.3 GB/s, 110.393 Gcell updates/s
+N=4096 float tiled 32x32: 0.129350 +- 0.000040 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1037.6 GB/s, 129.704 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 64x4: 0.100747 +- 0.000042 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2664.5 GB/s, 166.529 Gcell updates/s
+N=4096 float naive 64x4: 0.066955 +- 0.000052 ms/step (29 steps x 5 runs)
+    effective bandwidth = 2004.6 GB/s, 250.574 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 64x4: 0.132592 +- 0.000052 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2024.5 GB/s, 126.533 Gcell updates/s
+N=4096 float tiled 64x4: 0.119423 +- 0.000056 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1123.9 GB/s, 140.485 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 128x2: 0.100505 +- 0.000057 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2670.9 GB/s, 166.929 Gcell updates/s
+N=4096 float naive 128x2: 0.066784 +- 0.000086 ms/step (29 steps x 5 runs)
+    effective bandwidth = 2009.7 GB/s, 251.216 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 128x2: 0.134243 +- 0.000075 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1999.6 GB/s, 124.977 Gcell updates/s
+N=4096 float tiled 128x2: 0.120836 +- 0.000115 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1110.7 GB/s, 138.842 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 256x1: 0.099588 +- 0.000116 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2695.4 GB/s, 168.465 Gcell updates/s
+N=4096 float naive 256x1: 0.067146 +- 0.000069 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1998.9 GB/s, 249.863 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 256x1: 0.160989 +- 0.000037 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1667.4 GB/s, 104.213 Gcell updates/s
+N=4096 float tiled 256x1: 0.150717 +- 0.000036 ms/step (29 steps x 5 runs)
+    effective bandwidth = 890.5 GB/s, 111.316 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 16x16: 0.103391 +- 0.000024 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2596.3 GB/s, 162.269 Gcell updates/s
+N=4096 float naive 16x16: 0.069843 +- 0.000029 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1921.7 GB/s, 240.213 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 16x16: 0.134733 +- 0.000041 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1992.4 GB/s, 124.522 Gcell updates/s
+N=4096 float tiled 16x16: 0.119832 +- 0.000052 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1120.1 GB/s, 140.007 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 16x8: 0.100222 +- 0.000052 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2678.4 GB/s, 167.400 Gcell updates/s
+N=4096 float naive 16x8: 0.082444 +- 0.000024 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1628.0 GB/s, 203.498 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 16x8: 0.131927 +- 0.000081 ms/step (20 steps x 5 runs)
+    effective bandwidth = 2034.7 GB/s, 127.170 Gcell updates/s
+N=4096 float tiled 16x8: 0.116288 +- 0.000093 ms/step (29 steps x 5 runs)
+    effective bandwidth = 1154.2 GB/s, 144.273 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double naive 8x8: 0.160926 +- 0.000053 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1668.1 GB/s, 104.254 Gcell updates/s
+N=4096 float naive 8x8: 0.160780 +- 0.000031 ms/step (29 steps x 5 runs)
+    effective bandwidth = 834.8 GB/s, 104.349 Gcell updates/s
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+N=4096 double tiled 8x8: 0.163364 +- 0.000069 ms/step (20 steps x 5 runs)
+    effective bandwidth = 1643.2 GB/s, 102.699 Gcell updates/s
+N=4096 float tiled 8x8: 0.161806 +- 0.000065 ms/step (29 steps x 5 runs)
+    effective bandwidth = 829.5 GB/s, 103.687 Gcell updates/s

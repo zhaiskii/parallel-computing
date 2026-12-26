@@ -1,0 +1,3 @@
+t_eq with P=4: 29180; t_eq with P=1: 29180
+eps(t) columns for N=128 are identical for P=1 and P=4
+(the M column may differ in the last digits: MPI_Allreduce sums in a different order)

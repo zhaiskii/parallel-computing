@@ -1,0 +1,18 @@
+# CPU emulation of the kernels (emu/run_emu.sh), 2026-11-12T11:36:20Z, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, Model name: AMD Ryzen 7 4800H with Radeon Graphics
+naive N=100 32x8  6 steps mode   : 0 of 10000 cells differ from cpu_step
+naive N=250 32x8  3 steps squares: 0 of 62500 cells differ from cpu_step
+naive N= 37  7x5  6 steps squares: 0 of 1369 cells differ from cpu_step
+naive N=  8 32x8  6 steps squares: 0 of 64 cells differ from cpu_step
+naive N= 64 16x16 6 steps squares: 0 of 4096 cells differ from cpu_step
+naive N= 33 32x8  6 steps mode   : 0 of 1089 cells differ from cpu_step
+naive N= 40  1x1  6 steps squares: 0 of 1600 cells differ from cpu_step
+tiled N=100 32x8  6 steps mode   : 0 of 10000 cells differ from cpu_step
+tiled N=250 32x8  3 steps squares: 0 of 62500 cells differ from cpu_step
+tiled N= 37  7x5  6 steps squares: 0 of 1369 cells differ from cpu_step
+tiled N=  8 32x8  6 steps squares: 0 of 64 cells differ from cpu_step
+tiled N= 64 16x16 6 steps squares: 0 of 4096 cells differ from cpu_step
+tiled N= 33 32x8  6 steps mode   : 0 of 1089 cells differ from cpu_step
+tiled N= 40  1x1  6 steps squares: 0 of 1600 cells differ from cpu_step
+float N=100 tiled vs naive: 0 cells differ
+block_stats: sum 31157.370487929435 vs 31157.370487929598 (rel 5.3e-15), max 0.90623093024731705 vs 0.90623093024731705
+all checks passed

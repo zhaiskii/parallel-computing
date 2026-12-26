@@ -1,0 +1,20 @@
+Pairwise comparison of the gathered final fields (N^2 = 62500 doubles each) with cmp:
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P2.bin
+  -> no output, exit code 0: identical
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P3.bin
+  -> no output, exit code 0: identical
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P4.bin
+  -> no output, exit code 0: identical
+$ cmp fields/squares_N250_P1.bin fields/squares_N250_P7.bin
+  -> no output, exit code 0: identical
+
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P1.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P2.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P3.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P4.bin
+9a44c002254dcd6ae3660bea0e6b9b1ab6a5a4bd73dc5adf46e7d8106eeeccf6  fields/squares_N250_P7.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P1.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P2.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P3.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P4.bin
+-rw-rw-r-- 1 martian martian 500000 Oct 24 18:30 fields/squares_N250_P7.bin

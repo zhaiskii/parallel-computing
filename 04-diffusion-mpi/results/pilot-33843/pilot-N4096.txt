@@ -1,0 +1,19 @@
+[n003.irgetas.nu.edu.kz:1872544] Rank 0 bound to package[0][core:76]
+Host (rank 0):     n003.irgetas.nu.edu.kz
+Processes P:       1
+Grid N:            4096
+Steps (timed):     150
+Warm-up steps:     10
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    4096
+Initial sum M(0):  1572864
+Mean ubar:         0.09375
+Steps executed:    150 timed + 10 warm-up
+Final sum M:       1572863.9999999786
+Rel. drift of M:   1.361874e-14
+Time of loop:      1.624129597 s (max over ranks)
+t_comm max:        0.001707699 s
+t_comm avg:        0.001707699 s
+RESULT host=n003.irgetas.nu.edu.kz P=1 N=4096 steps=150 warmup=10 D=0.10000000000000001 init=squares time=1.6241296 tcomm_max=0.001707699 tcomm_avg=0.001707699 M0=1572864 M=1572863.9999999786 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00

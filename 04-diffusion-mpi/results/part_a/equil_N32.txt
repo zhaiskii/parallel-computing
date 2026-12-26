@@ -1,0 +1,22 @@
+Host (rank 0):     device
+Processes P:       4
+Grid N:            32
+Steps (timed):     10240 (safety limit)
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    20
+Tolerance:         1.000e-04
+Lines per rank:    8 8 8 8
+Initial sum M(0):  96
+Mean ubar:         0.09375
+Steps executed:    1840 timed + 0 warm-up
+Final sum M:       95.999999999999972
+Rel. drift of M:   2.960595e-16
+Equilibrium:       reached at step 1840 (eps = 9.419752e-05 < 1.000e-04)
+t_eq / N^2:        1.796875
+Max rel. drift:    1.184238e-15
+Time of loop:      0.002312096 s (max over ranks)
+t_comm max:        0.001847188 s
+t_comm avg:        0.001789117 s
+RESULT host=device P=4 N=32 steps=1840 warmup=0 D=0.10000000000000001 init=squares time=0.002312096 tcomm_max=0.001847188 tcomm_avg=0.0017891175 M0=96 M=95.999999999999972 maxerr=nan converged=yes teq=1840 eps=9.419752e-05 drift=1.184238e-15

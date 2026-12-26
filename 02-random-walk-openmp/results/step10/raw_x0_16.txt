@@ -1,0 +1,12 @@
+Input parameters: L=32 x0=16 N=100000 seed=12345
+Actual OpenMP threads: 2
+Right-boundary hit count (H): 50218
+Total step count (tot_T): 25586404
+Squared step sum (tot_T_square): 10914860248
+P_hat (estimated): 0.50217999999999996
+T_hat (estimated): 255.86403999999999
+P (exact): 0.5
+tau (exact): 256
+SE(P_hat): 0.0015811238016044159
+SE(T_hat): 0.66092837994144127
+Wall time (s): 0.032146487996215001

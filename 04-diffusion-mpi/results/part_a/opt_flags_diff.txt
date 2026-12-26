@@ -1,0 +1,11 @@
+Build A: -O3 -march=native; build B: -O0. Same source, P=1, squares, N=250, D=0.1, 10000 steps.
+files:           fields/squares_N250_P1.bin vs fields/squares_N250_P1_O0.bin
+cells:           62500 (N = 250)
+identical:       no
+differing cells: 5234
+max |a - b|:     8.326673e-17 at (i, j) = (38, 111)
+max |a|:         0.26254555165985632
+max rel. diff:   3.171515e-16
+
+M (-O3 -march=native) = 5766.0000000000637
+M (-O0)               = 5766.0000000000637

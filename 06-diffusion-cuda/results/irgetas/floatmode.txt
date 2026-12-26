@@ -1,0 +1,4 @@
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+mode N=100 float naive,  100 steps: max |u - exact| = 3.667e-07, mode amplitude 0.25 g^t = 2.403e-01, sum u = 5000.00028 (exact 5000)
+mode N=100 float naive, 1000 steps: max |u - exact| = 1.268e-06, mode amplitude 0.25 g^t = 1.685e-01, sum u = 5000.00226 (exact 5000)
+mode N=100 float naive, 5000 steps: max |u - exact| = 8.294e-06, mode amplitude 0.25 g^t = 3.474e-02, sum u = 5000.02641 (exact 5000)

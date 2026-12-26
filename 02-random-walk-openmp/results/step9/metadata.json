@@ -1,0 +1,52 @@
+{
+  "L": 32,
+  "x0": 8,
+  "K": 64,
+  "sample_sizes": [
+    1000,
+    3000,
+    10000,
+    30000,
+    100000
+  ],
+  "seeds": [
+    12345,
+    23456,
+    34567,
+    45678,
+    56789,
+    67890,
+    78901,
+    89012,
+    90123,
+    101234
+  ],
+  "openmp_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_SCHEDULE": "static",
+    "OMP_THREAD_LIMIT": "2"
+  },
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-fopenmp"
+  ],
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "python": "3.12.3",
+  "numpy": "2.4.1",
+  "operating_system": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "source_sha256": "88dc06d246148cc0a7a32f1c9a3ad4057a83b566b422046ba375c47a869c337e",
+  "reference": "sqrt(single-walk variance / N); no fit to measured points",
+  "single_walk_variances": {
+    "P": 0.1875,
+    "T": 40832.0
+  },
+  "analysis_revision": {
+    "date": "2026-10-11",
+    "raw_measurements_changed": false,
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "correction": "Replace first-point normalization with theoretical sigma/sqrt(N); add ratios"
+  }
+}

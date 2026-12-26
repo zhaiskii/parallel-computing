@@ -1,0 +1,12 @@
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+copy N=4096 (134.2 MB): one naive 32x8 double step = 0.101440 ms
+  pageable host -> device: 6.118 +- 0.279 ms, 21.94 GB/s, = 60 time steps
+  pageable device -> host: 5.770 +- 0.132 ms, 23.26 GB/s, = 57 time steps
+  pinned   host -> device: 2.342 +- 0.001 ms, 57.30 GB/s, = 23 time steps
+  pinned   device -> host: 2.503 +- 0.001 ms, 53.63 GB/s, = 25 time steps
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+copy N=1024 (8.4 MB): one naive 32x8 double step = 0.005678 ms
+  pageable host -> device: 0.345 +- 0.004 ms, 24.28 GB/s, = 61 time steps
+  pageable device -> host: 0.399 +- 0.009 ms, 21.02 GB/s, = 70 time steps
+  pinned   host -> device: 0.259 +- 0.003 ms, 32.36 GB/s, = 46 time steps
+  pinned   device -> host: 0.166 +- 0.000 ms, 50.61 GB/s, = 29 time steps

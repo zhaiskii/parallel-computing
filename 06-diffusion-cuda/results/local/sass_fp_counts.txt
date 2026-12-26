@@ -1,0 +1,14 @@
+# Floating-point instructions per kernel in the SASS for the T4 (sm_75), counted with cuobjdump -sass.
+# No GPU involved: compiled on the laptop with CUDA 13.0 (nvcc V13.0.48), the version Colab uses.
+## nvcc -O3 -arch=sm_75 
+_Z10step_naiveIfEvPKT_PS0_iS0_           FADD=3 FFMA=2
+_Z10step_tiledIfEvPKT_PS0_iS0_           FADD=3 FFMA=2
+_Z11block_statsIdEvPKT_mdPdS3_           DADD=3
+_Z10step_naiveIdEvPKT_PS0_iS0_           DADD=3 DFMA=2
+_Z10step_tiledIdEvPKT_PS0_iS0_           DADD=3 DFMA=2
+## nvcc -O3 -arch=sm_75 -fmad=false
+_Z10step_naiveIfEvPKT_PS0_iS0_           FADD=5 FMUL=2
+_Z10step_tiledIfEvPKT_PS0_iS0_           FADD=5 FMUL=2
+_Z11block_statsIdEvPKT_mdPdS3_           DADD=3
+_Z10step_naiveIdEvPKT_PS0_iS0_           DADD=5 DMUL=2
+_Z10step_tiledIdEvPKT_PS0_iS0_           DADD=5 DMUL=2

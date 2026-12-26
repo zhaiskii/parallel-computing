@@ -1,0 +1,19 @@
+Host (rank 0):     device
+Processes P:       4
+Grid N:            100
+Steps (timed):     5000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              mode
+Check interval:    0
+Lines per rank:    25 25 25 25
+Initial sum M(0):  4999.9999999999982
+Mean ubar:         0.49999999999999983
+Steps executed:    5000 timed + 0 warm-up
+Final sum M:       5000
+Rel. drift of M:   3.637979e-16
+Max |u - exact|:   7.938095e-15
+Time of loop:      0.014266507 s (max over ranks)
+t_comm max:        0.009722679 s
+t_comm avg:        0.007488661 s
+RESULT host=device P=4 N=100 steps=5000 warmup=0 D=0.10000000000000001 init=mode time=0.014266507 tcomm_max=0.009722679 tcomm_avg=0.00748866075 M0=4999.9999999999982 M=5000 maxerr=7.938095e-15 converged=na teq=-1 eps=nan drift=0.000000e+00

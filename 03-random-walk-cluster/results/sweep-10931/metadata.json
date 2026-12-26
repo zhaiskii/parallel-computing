@@ -1,0 +1,35 @@
+{
+  "array_job_id": "10931",
+  "L": 32,
+  "x0": 8,
+  "K": 64,
+  "seeds": [
+    12345,
+    23456,
+    34567,
+    45678,
+    56789,
+    67890,
+    78901,
+    89012,
+    90123,
+    101234
+  ],
+  "sample_sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "exact_P": 0.25,
+  "exact_T": 192,
+  "single_walk_variance_P": 0.1875,
+  "single_walk_variance_T": 40832.0,
+  "reference": "sqrt(single_walk_variance / N); no fit to observed errors",
+  "rms_definition": "sqrt(mean_over_10_seeds((estimate - exact_value)**2))",
+  "descriptive_log_log_slopes": {
+    "P": -0.4869254494628517,
+    "T": -0.48930053134794926
+  },
+  "caution": "Ten seeds give a noisy RMS estimate; reuse across N correlates the points."
+}

@@ -1,0 +1,19 @@
+Date: 2026-10-24T18:30:12+05:00
+Host: device
+Linux 7.0.0-38-generic x86_64
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 4800H with Radeon Graphics
+Thread(s) per core:                      2
+CPU(s) scaling MHz:                      51%
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                8 MiB (2 instances)
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+MPI: mpirun (Open MPI) 4.1.6
+Build (optimized):   mpicxx -O3 -march=native -std=c++17 -Wall -Wextra diffusion.cpp -o bin/diffusion
+Build (unoptimized): mpicxx -O0 -std=c++17 -Wall -Wextra diffusion.cpp -o bin/diffusion_O0
+Instruction sets enabled by -march=native on this machine:
+  -march=                     		znver2
+  -mavx2                      		[enabled]
+  -mavx512f                   		[disabled]
+  -mfma                       		[enabled]
+e0724eee7d7d4201a9ee7a6da979b4e54af50af91c6dc09033bf80848bc86358  diffusion.cpp

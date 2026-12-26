@@ -1,0 +1,9 @@
+# method=1 n=1023 nb=64
+# n	nb	time_s	gflops	reps
+1023	64	9.776347e-01	2.190	1
+# method=1 n=1024 nb=64
+# n	nb	time_s	gflops	reps
+1024	64	8.310610e+00	0.258	1
+# method=1 n=1025 nb=64
+# n	nb	time_s	gflops	reps
+1025	64	1.264025e+00	1.704	1

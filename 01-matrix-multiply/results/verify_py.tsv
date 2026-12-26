@@ -1,0 +1,4 @@
+# verification against numpy (BLAS-backed), n=300, max|C_blas|=92.820535
+# method	epsilon
+5	1.837e-15
+6	0.000e+00

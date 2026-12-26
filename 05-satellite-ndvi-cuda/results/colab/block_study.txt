@@ -1,0 +1,48 @@
+GPU: Tesla T4, sm_75, 40 SMs, 15.6 GB, CUDA driver API 13.0, runtime 13.0; date 20260713
+validation: 0 of 120560400 pixels differ from the CPU reference (OK); 0 differ in any bit
+valid pixels: 120559618 (1.0000 of the tile)
+CPU     253.37 +- 9.27 ms
+H2D     105.59 +- 1.88 ms  (4.57 GB/s; pinned 39.21 +- 0.01 ms, 12.30 GB/s)
+kern    10.824 +- 2.305 ms  (block 32, grid 3767513, effective 89.1 GB/s)
+D2H     102.71 +- 1.10 ms  (4.70 GB/s; pinned 35.89 +- 0.01 ms, 13.44 GB/s)
+E2E     228.08 +- 7.05 ms  (CPU / kernel = 23x, CPU / end to end = 1.11x)
+GPU: Tesla T4, sm_75, 40 SMs, 15.6 GB, CUDA driver API 13.0, runtime 13.0; date 20260713
+validation: 0 of 120560400 pixels differ from the CPU reference (OK); 0 differ in any bit
+valid pixels: 120559618 (1.0000 of the tile)
+CPU     248.87 +- 11.11 ms
+H2D     104.26 +- 1.83 ms  (4.63 GB/s; pinned 39.21 +- 0.01 ms, 12.30 GB/s)
+kern     5.175 +- 0.004 ms  (block 64, grid 1883757, effective 186.4 GB/s)
+D2H     102.80 +- 1.25 ms  (4.69 GB/s; pinned 35.88 +- 0.02 ms, 13.44 GB/s)
+E2E     212.35 +- 1.87 ms  (CPU / kernel = 48x, CPU / end to end = 1.17x)
+GPU: Tesla T4, sm_75, 40 SMs, 15.6 GB, CUDA driver API 13.0, runtime 13.0; date 20260713
+validation: 0 of 120560400 pixels differ from the CPU reference (OK); 0 differ in any bit
+valid pixels: 120559618 (1.0000 of the tile)
+CPU     495.36 +- 25.30 ms
+H2D     111.07 +- 7.89 ms  (4.34 GB/s; pinned 39.21 +- 0.01 ms, 12.30 GB/s)
+kern     4.755 +- 0.004 ms  (block 128, grid 941879, effective 202.8 GB/s)
+D2H     103.12 +- 1.52 ms  (4.68 GB/s; pinned 35.90 +- 0.02 ms, 13.43 GB/s)
+E2E     230.94 +- 31.86 ms  (CPU / kernel = 104x, CPU / end to end = 2.14x)
+GPU: Tesla T4, sm_75, 40 SMs, 15.6 GB, CUDA driver API 13.0, runtime 13.0; date 20260713
+validation: 0 of 120560400 pixels differ from the CPU reference (OK); 0 differ in any bit
+valid pixels: 120559618 (1.0000 of the tile)
+CPU     248.05 +- 7.94 ms
+H2D     111.16 +- 7.06 ms  (4.34 GB/s; pinned 39.27 +- 0.01 ms, 12.28 GB/s)
+kern     4.622 +- 0.193 ms  (block 256, grid 470940, effective 208.7 GB/s)
+D2H     109.53 +- 3.86 ms  (4.40 GB/s; pinned 35.92 +- 0.02 ms, 13.42 GB/s)
+E2E     211.39 +- 3.10 ms  (CPU / kernel = 54x, CPU / end to end = 1.17x)
+GPU: Tesla T4, sm_75, 40 SMs, 15.6 GB, CUDA driver API 13.0, runtime 13.0; date 20260713
+validation: 0 of 120560400 pixels differ from the CPU reference (OK); 0 differ in any bit
+valid pixels: 120559618 (1.0000 of the tile)
+CPU     252.75 +- 10.01 ms
+H2D     104.69 +- 1.67 ms  (4.61 GB/s; pinned 39.37 +- 0.02 ms, 12.25 GB/s)
+kern     4.839 +- 0.002 ms  (block 512, grid 235470, effective 199.3 GB/s)
+D2H     103.58 +- 2.61 ms  (4.66 GB/s; pinned 36.01 +- 0.24 ms, 13.39 GB/s)
+E2E     228.14 +- 12.98 ms  (CPU / kernel = 52x, CPU / end to end = 1.11x)
+GPU: Tesla T4, sm_75, 40 SMs, 15.6 GB, CUDA driver API 13.0, runtime 13.0; date 20260713
+validation: 0 of 120560400 pixels differ from the CPU reference (OK); 0 differ in any bit
+valid pixels: 120559618 (1.0000 of the tile)
+CPU     251.26 +- 1.52 ms
+H2D     105.80 +- 1.39 ms  (4.56 GB/s; pinned 39.34 +- 0.01 ms, 12.26 GB/s)
+kern     5.294 +- 0.252 ms  (block 1024, grid 117735, effective 182.2 GB/s)
+D2H     104.89 +- 1.58 ms  (4.60 GB/s; pinned 35.92 +- 0.01 ms, 13.43 GB/s)
+E2E     226.09 +- 11.80 ms  (CPU / kernel = 47x, CPU / end to end = 1.11x)

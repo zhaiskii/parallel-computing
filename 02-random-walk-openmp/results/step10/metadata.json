@@ -1,0 +1,25 @@
+{
+  "L": 32,
+  "N": 100000,
+  "seed": 12345,
+  "starting_positions": [
+    1,
+    8,
+    16,
+    24,
+    31
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "2",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_SCHEDULE": "static",
+    "OMP_THREAD_LIMIT": "2"
+  },
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-fopenmp"
+  ],
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "interval_formula": "estimate +/- 1.96 * standard error"
+}

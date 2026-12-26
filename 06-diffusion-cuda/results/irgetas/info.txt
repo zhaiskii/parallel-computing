@@ -1,0 +1,8 @@
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+name NVIDIA H100 80GB HBM3
+SMs 132
+global memory 79.17 GiB
+L2 cache 50.0 MiB
+shared memory per SM 228 KiB, per block 48 KiB
+max SM clock 1980 MHz, memory clock 2619 MHz, bus 5120 bit -> 2 x clock x bus = 3352.3 GB/s
+driver API 13.3, runtime 13.0

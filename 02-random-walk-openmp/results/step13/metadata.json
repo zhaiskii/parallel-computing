@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-09-23T10:42:10.804112+00:00",
+  "L": 128,
+  "K": 64,
+  "seed": 12345,
+  "N_by_x0": {
+    "64": 448960,
+    "1": 14479872
+  },
+  "schedules": [
+    "static",
+    "static,1",
+    "dynamic,1",
+    "dynamic,8",
+    "guided,1"
+  ],
+  "actual_threads": 16,
+  "environment": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "16",
+    "OMP_THREAD_LIMIT": "16",
+    "OMP_PROC_BIND": "spread",
+    "OMP_PLACES": "cores"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-fopenmp"
+  ],
+  "diagnostic_method": "Private walk and step counters are written to one unique array element per thread exactly once after the omp for loop.",
+  "imbalance_formula": "I = max(W_j) / (sum(W_j) / m)"
+}

@@ -1,0 +1,4 @@
+GPU: NVIDIA H100 80GB HBM3, 132 SMs, 85.0 GB, compute capability 9.0
+checks N=1024, 2000 steps, no checks      : 11.341 +- 0.008 ms total, 0.005671 ms/step
+checks N=1024, 2000 steps, check every 20 : 14.547 +- 0.142 ms total, 0.007273 ms/step, 100 checks, +28.3%, 0.032057 ms per check
+checks N=1024, 2000 steps, check every 1  : 64.388 +- 0.242 ms total, 0.032194 ms/step, 2000 checks, +467.7%, 0.026523 ms per check

@@ -1,0 +1,24 @@
+# method=1 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	3.770445e+00	0.530	1
+# method=2 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	2.911080e+00	0.687	1
+# method=1 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	1.199209e+00	1.668	1
+# method=2 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	6.536932e-01	3.060	1
+# method=1 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	1.167513e+00	1.713	1
+# method=2 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	4.953476e-01	4.038	2
+# method=1 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	1.130763e+00	1.769	1
+# method=2 n=1000 nb=64
+# n	nb	time_s	gflops	reps
+1000	64	4.266043e-01	4.688	2

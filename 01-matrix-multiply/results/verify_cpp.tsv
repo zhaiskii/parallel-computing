@@ -1,0 +1,6 @@
+# verification against cblas_dgemm (Method 4), n=1000, max|C_blas|=284.149872
+# method	epsilon
+1	3.701e-15
+2	3.701e-15
+3	3.701e-15
+4	0.000e+00

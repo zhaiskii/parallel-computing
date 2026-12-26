@@ -1,0 +1,2 @@
+run_utc,gpu,early,late,n,n_valid_both,mean_delta,n_green,frac_green,n_dry,frac_dry,delta_ms,delta_sd,cpu_check
+2026-11-01T13:25:30Z,Tesla T4,20260603,20260713,120560400,120559618,-0.087720,209731,0.001740,4555365,0.037785,5.8766,0.0023,ok

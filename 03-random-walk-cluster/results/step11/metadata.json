@@ -1,0 +1,87 @@
+{
+  "timestamp_utc": "2026-09-22T16:10:26.798028+00:00",
+  "L": 128,
+  "x0": 64,
+  "K": 64,
+  "seed": 12345,
+  "repetitions": 3,
+  "thread_counts": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "available_logical_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "physical_cores": 8,
+  "available_physical_cores": 8,
+  "cpu_model": "AMD Ryzen 7 4800H with Radeon Graphics",
+  "os": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "os_release": {
+    "NAME": "Ubuntu",
+    "ID": "ubuntu",
+    "PRETTY_NAME": "Ubuntu 24.04.3 LTS",
+    "VERSION_ID": "24.04",
+    "VERSION": "24.04.3 LTS (Noble Numbat)",
+    "VERSION_CODENAME": "noble",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "noble",
+    "LOGO": "ubuntu-logo"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-fopenmp"
+  ],
+  "environment": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_SCHEDULE": "static",
+    "OMP_THREAD_LIMIT": "16",
+    "OMP_PROC_BIND": "spread",
+    "OMP_PLACES": "cores"
+  },
+  "OMP_NUM_THREADS": "set to the requested m for each run; 1 for serial",
+  "warmup": "One separate process per configuration, discarded before three measured processes; each process initializes all RNGs and accumulators anew.",
+  "timing": "Program omp_get_wtime interval; minimum of three measured runs.",
+  "source_sha256": {
+    "part_a.cpp": "56b167c63597b9d9bc1347c4b0fe4a3cb078554b99516213bea15287e76a1b62",
+    "part_b.cpp": "b51387e904967c9ffab9693a2a092a7f854f560fc4640093da85e3ee40899937"
+  },
+  "load_average_before": [
+    0.884765625,
+    0.57666015625,
+    0.48876953125
+  ],
+  "build_commands": [
+    "g++ -O3 -std=c++17 -fopenmp part_a.cpp -o <temporary-directory>/part_a",
+    "g++ -O3 -std=c++17 -fopenmp part_b.cpp -o <temporary-directory>/part_b"
+  ],
+  "N": 448960,
+  "load_average_after": [
+    3.2685546875,
+    1.181640625,
+    0.6953125
+  ]
+}

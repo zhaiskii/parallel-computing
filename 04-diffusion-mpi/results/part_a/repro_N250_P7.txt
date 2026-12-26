@@ -1,0 +1,19 @@
+Host (rank 0):     device
+Processes P:       7
+Grid N:            250
+Steps (timed):     10000
+Warm-up steps:     0
+D:                 0.10000000000000001
+Init:              squares
+Check interval:    0
+Lines per rank:    36 36 36 36 36 35 35
+Initial sum M(0):  5766
+Mean ubar:         0.092256000000000005
+Steps executed:    10000 timed + 0 warm-up
+Final sum M:       5765.9999999999845
+Rel. drift of M:   2.681479e-15
+Time of loop:      0.087688692 s (max over ranks)
+t_comm max:        0.045534370 s
+t_comm avg:        0.024608323 s
+Field written:     fields/squares_N250_P7.bin (62500 doubles)
+RESULT host=device P=7 N=250 steps=10000 warmup=0 D=0.10000000000000001 init=squares time=0.087688692 tcomm_max=0.04553437 tcomm_avg=0.0246083233 M0=5766 M=5765.9999999999845 maxerr=nan converged=na teq=-1 eps=nan drift=0.000000e+00
